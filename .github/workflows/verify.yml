@@ -1,0 +1,23 @@
+name: Verify Optimality Proof
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies (NumPy & SciPy/HiGHS)
+        run: pip install -r requirements.txt
+
+      - name: Build engine, run CTest, and verify Lemma 1 & Theorems 1-6
+        run: ./scripts/verify_all.sh
