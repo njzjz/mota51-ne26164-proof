@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(mota51_ne26164_proof LANGUAGES CXX)
+project(mota51_dual_proof LANGUAGES CXX)
 
 if(NOT DEFINED CMAKE_CXX_COMPILER_LAUNCHER)
   find_program(MOTA51_CCACHE ccache)
@@ -35,6 +35,11 @@ set(PROOF_TARGETS
   theorem3_phase1cd_dp
   theorem4_phase2cd_dp
   theorem6_altar_global
+  te_theorem1_census
+  te_theorem2_tools_keys
+  te_theorem3_phase1cd_dp
+  te_theorem4_phase2cd_dp
+  te_theorem6_altar_global
 )
 foreach(pt ${PROOF_TARGETS})
   add_executable(${pt} "proofs/${pt}.cpp")
@@ -52,4 +57,5 @@ if(BUILD_TESTING)
 
   add_test(NAME verify_ne26164_tokens COMMAND mota51 verify "${CMAKE_CURRENT_SOURCE_DIR}/routes/ne26164.tokens")
   add_test(NAME verify_ne26164_h5route COMMAND mota51 verify "${CMAKE_CURRENT_SOURCE_DIR}/routes/ne26164.h5route")
+  add_test(NAME verify_te41477_tokens COMMAND mota51 verify "${CMAKE_CURRENT_SOURCE_DIR}/routes/te41477.tokens")
 endif()

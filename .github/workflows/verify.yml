@@ -19,5 +19,5 @@ jobs:
       - name: Install Python dependencies (NumPy & SciPy/HiGHS)
         run: pip install -r requirements.txt
 
-      - name: Build engine, run CTest, and verify Lemma 1 & Theorems 1-6
+      - name: Build engine, run CTest, and verify Dual-Theorem Proofs (NE 26,164 & TE 41,477)
         run: ./scripts/verify_all.sh
